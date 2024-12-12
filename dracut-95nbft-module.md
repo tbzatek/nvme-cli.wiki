@@ -49,7 +49,7 @@ Modprobes required modules (`nvme-fabrics`) first.
 
 Performs actual NVMe connections by calling `nvme connect-all --nbft`. The nvme-cli code has been modified to return non-zero return code in case one or more SSNS records fail to connect (except those marked as _'unavailable'_ by the pre-OS driver), resulting in the service startup failure with defined respawn of 10 seconds (TBD). This ensures multiple connection attempts while NetworkManager reacts on link events in the background and the dracut initqueue eagerly waits for new block devices to appears, to be scanned and mounted. Once the required block device appears, the wait cycle is ended and the system continues booting, stopping any queued `nbft-boot-connect.service` respawns seamlessly.
 
-The difference from the old dracut `95nvmf` module is that the nvme connection attempts are not driven by network link up events but have fixed respawn interval. This may potentially help the cases where the NIC is slow to initialize, reports link up yet it takes another 5+ seconds before it's fully able to send/receive packets. We've seen this issue with some 25G NICs.
+The difference from the old dracut `95nvmf` module is that the nvme connection attempts are not driven by network link up events but have fixed respawn interval. This may potentially help the cases where the NIC is slow to initialize, reports link up yet it takes another 5+ seconds before it's fully able to send/receive packets. We've seen this issue with some 25Gb NICs.
 
 
 # The post-switchroot boot flow
