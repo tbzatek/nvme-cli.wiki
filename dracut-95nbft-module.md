@@ -3,6 +3,7 @@
 Focused solely on providing the Boot from NVMe over TCP functionality, intended to replace parts of the existing `95nvmf` dracut module. At the moment this all depends on the recently added NetworkManager NBFT support, though the desire is to support more network management frameworks in the future.
 
 Related nvme-cli meson configure options:
+* `-Ddracut-module` (default = false) - enables the 95nbft dracut module
 * `-Ddracutmodulesdir` (default = `$prefix/lib/dracut/modules.d/`)
 
 
