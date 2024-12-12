@@ -60,6 +60,6 @@ This unit is supposed to run once the `network-online.target` has been reached a
 
 ## NetworkManager dispatcher hooks
 
-The nvme-cli package installs a custom NetworkManager dispatcher service hook (`/usr/lib/NetworkManager/dispatcher.d/99-nvme-nbft-connect.sh`) that just restarts `nvmf-connect-nbft.service` on _link up_ events on `nbft*` interfaces. At the time the hook runs the interface in question has been fully configured by NetworkManager. This ensures further reconnection attempts in multipath scenarios where a network interface just came alive. This is designed as a secondary measure with the kernel nvme host driver connection recovery being the primary mechanism.
+The nvme-cli package installs a custom NetworkManager dispatcher service hook (`99-nvme-nbft-connect.sh`) that just restarts `nvmf-connect-nbft.service` on _link up_ events on `nbft*` interfaces. At the time the hook runs the interface in question has been fully configured by NetworkManager. This ensures further reconnection attempts in multipath scenarios where a network interface just came alive. This is designed as a secondary measure with the kernel nvme host driver connection recovery being the primary mechanism.
 
 In order to make link events work properly the `nbft*` interfaces need to be set not to ignore carrier events. This is done through a custom override snippet (`99-nvme-nbft-no-ignore-carrier.conf`) as some distributions may opt to follow legacy server networking behaviour (see the `NetworkManager-config-server` package).
