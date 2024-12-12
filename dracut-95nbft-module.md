@@ -5,6 +5,7 @@ Focused solely on providing the Boot from NVMe over TCP functionality, intended 
 Related nvme-cli meson configure options:
 * `-Ddracut-module` (default=false) - enables the 95nbft dracut module
 * `-Ddracutmodulesdir` (default=`$prefix/lib/dracut/modules.d/`)
+* `-Dnetworkmanagerdir` (default=`$prefix/lib/NetworkManager/`)
 
 
 # The design
